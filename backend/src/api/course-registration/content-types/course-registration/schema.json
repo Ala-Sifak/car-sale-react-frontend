@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "course_registrations",
+  "info": {
+    "singularName": "course-registration",
+    "pluralName": "course-registrations",
+    "displayName": "Course Registration",
+    "description": "Student registrations for a course"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "studentName": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "studentEmail": {
+      "type": "email",
+      "required": true,
+      "maxLength": 160
+    },
+    "studentPhone": {
+      "type": "string",
+      "required": true,
+      "maxLength": 30
+    },
+    "studentAge": {
+      "type": "integer",
+      "required": true,
+      "min": 1,
+      "max": 120
+    },
+    "registrationDate": {
+      "type": "date",
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "confirmed", "cancelled"],
+      "default": "pending",
+      "required": true
+    },
+    "course": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::course.course",
+      "inversedBy": "registrations",
+      "required": true
+    }
+  }
+}
