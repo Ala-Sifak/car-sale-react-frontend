@@ -33,7 +33,7 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-For local development, the default `VITE_API_URL` is `http://localhost:1337`. On the live frontend host, set the build environment variable `VITE_API_URL` to the public Strapi origin (for example, `https://cms.example.com`, without `/api`) and rebuild/redeploy the frontend. Vite embeds this value at build time. Production builds do not fall back to `localhost`; if the variable is missing, the collection displays a configuration error instead of requesting the visitor's own computer.
+Set `VITE_API_URL` to the Strapi origin (without `/api`) in the root `.env` for local development. On the live frontend host, set the build environment variable to the public Strapi origin and rebuild/redeploy the frontend. Vite embeds this value at build time; there is no automatic localhost fallback, and a missing value displays a configuration error.
 
 The Strapi backend includes the Bike collection type. After deploying or updating the backend, allow public reads in **Settings → Users & Permissions plugin → Roles → Public** by enabling **Bike → find**. On the Strapi host, set `FRONTEND_URLS` to the exact frontend origin (for example, `https://www.example.com`; use comma-separated origins if there is more than one), or `*` for this public catalog API, then restart Strapi. This allows the browser to read the API across origins.
 

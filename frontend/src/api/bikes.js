@@ -1,11 +1,11 @@
 const configuredApiUrl = import.meta.env.VITE_API_URL
   ?.trim()
   .replace(/^(https?:\/\/)(?:https?:\/\/)+/i, '$1')
-const apiUrl = (configuredApiUrl || (import.meta.env.DEV ? 'http://localhost:1337' : '')).replace(/\/+$/, '')
+const apiUrl = configuredApiUrl?.replace(/\/+$/, '') || ''
 
 export async function fetchBikes(signal) {
   if (!apiUrl) {
-    throw new Error('VITE_API_URL is not configured for this deployment. Set it to the public Strapi origin and rebuild the frontend.')
+    throw new Error('VITE_API_URL is not configured. Set it to the Strapi origin before starting or building the frontend.')
   }
 
   const response = await fetch(`${apiUrl}/api/bikes?populate=*`, {
