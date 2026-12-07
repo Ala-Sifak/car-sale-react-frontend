@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import BikeCard from './components/BikeCard.jsx'
 import BikeDetails from './components/BikeDetails.jsx'
-import { fetchBikes } from './api/bikes.js'
+import { fetchCars } from './api/cars.js'
 
 function App() {
   const [bikes, setBikes] = useState([])
@@ -19,7 +19,7 @@ function App() {
       setError('')
 
       try {
-        const collection = await fetchBikes(controller.signal)
+        const collection = await fetchCars(controller.signal)
         if (active) setBikes(collection)
       } catch (requestError) {
         if (active && requestError.name !== 'AbortError') {

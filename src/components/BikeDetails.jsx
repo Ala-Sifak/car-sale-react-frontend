@@ -1,5 +1,3 @@
-import { useState } from 'react'
-
 const priceFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
@@ -7,8 +5,6 @@ const priceFormatter = new Intl.NumberFormat('en-US', {
 })
 
 function BikeDetails({ bike, onClose }) {
-  const [activeImage, setActiveImage] = useState(0)
-  const selectedImage = bike.images[activeImage]
   const message = encodeURIComponent(`I am interested in ${bike.name}`)
   const whatsAppUrl = `https://wa.me/94XXXXXXXXX?text=${message}`
 
@@ -27,29 +23,13 @@ function BikeDetails({ bike, onClose }) {
 
         <div className="modal-gallery">
           <div className="modal-main-image">
-            {selectedImage ? (
-              <img src={selectedImage.url} alt={selectedImage.name || bike.name} />
+            {bike.image ? (
+              <img src={bike.image} alt={bike.name} />
             ) : (
               <div className="image-placeholder">IMAGE UNAVAILABLE</div>
             )}
             {bike.sold && <span className="sold-badge">SOLD</span>}
           </div>
-
-          {bike.images.length > 1 && (
-            <div className="thumbnail-list" aria-label="Image gallery">
-              {bike.images.map((image, index) => (
-                <button
-                  className={`thumbnail${activeImage === index ? ' is-active' : ''}`}
-                  key={`${image.url}-${index}`}
-                  onClick={() => setActiveImage(index)}
-                  aria-label={`Show image ${index + 1}`}
-                  aria-pressed={activeImage === index}
-                >
-                  <img src={image.url} alt="" />
-                </button>
-              ))}
-            </div>
-          )}
         </div>
 
         <div className="modal-content">

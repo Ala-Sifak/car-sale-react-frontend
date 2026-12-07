@@ -5,13 +5,11 @@ const priceFormatter = new Intl.NumberFormat('en-US', {
 })
 
 function BikeCard({ bike, index, onViewDetails }) {
-  const firstImage = bike.images[0]
-
   return (
     <article className="bike-card">
       <div className="bike-card-image">
-        {firstImage ? (
-          <img src={firstImage.url} alt={bike.name} loading="lazy" />
+        {bike.image ? (
+          <img src={bike.image} alt={bike.name} loading="lazy" />
         ) : (
           <div className="image-placeholder" aria-label="No image available">
             IMAGE UNAVAILABLE
