@@ -1,8 +1,0 @@
-.env
-.cache
-.tmp
-build
-dist
-node_modules
-coverage
-.strapi-updater.json
