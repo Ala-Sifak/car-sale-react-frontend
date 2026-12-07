@@ -1,22 +1,5 @@
 {
-  "name": "supercar-showroom-frontend",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite --config frontend/vite.config.js frontend",
-    "build": "vite build --config frontend/vite.config.js frontend --outDir ../dist --emptyOutDir",
-    "lint": "eslint frontend/src"
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@vitejs/plugin-react": "^6.3.1",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0",
-    "vite": "^8.4.0"
-  },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  }
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
 }
