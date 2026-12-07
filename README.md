@@ -4,9 +4,10 @@ The React/Vite storefront reads its three homepage cars from the Strapi Car coll
 
 ## Run Strapi
 
-Start the Strapi project in `Backend/Strapi-backend`:
+Start the Strapi project in `backend`:
 
 ```powershell
+Set-Location backend
 npm install
 npm run develop
 ```
@@ -32,7 +33,9 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-The default `VITE_STRAPI_URL` is `http://localhost:1337`. For another Strapi host, set that value in `.env` to the Strapi origin (without `/api`). Allow the frontend origin in Strapi's `FRONTEND_URLS` setting and restart Strapi.
+For local development, the default `VITE_STRAPI_URL` is `http://localhost:1337`. On the live frontend host, set the build environment variable `VITE_STRAPI_URL` to the public Strapi origin (for example, `https://cms.example.com`, without `/api`) and rebuild/redeploy the frontend. Vite embeds this value at build time. Production builds do not fall back to `localhost`; if the variable is missing, the collection displays a configuration error instead of requesting the visitor's own computer.
+
+On the Strapi host, set `FRONTEND_URLS` in `backend/.env` to the exact frontend origin (for example, `https://www.example.com`; use comma-separated origins if there is more than one), then restart Strapi. This allows the browser to read the public API across origins. In **Settings → Users & Permissions plugin → Roles → Public**, enable **Car → find** and publish the entries.
 
 The storefront fetches the latest published cars on load, every 30 seconds, and when a background tab becomes visible. It requests up to three cars and their image media from Strapi. Image uploads are served by Strapi.
 

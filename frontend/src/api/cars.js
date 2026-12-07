@@ -1,6 +1,11 @@
-const strapiUrl = (import.meta.env.VITE_STRAPI_URL || 'http://localhost:1337').replace(/\/+$/, '')
+const configuredStrapiUrl = import.meta.env.VITE_STRAPI_URL?.trim()
+const strapiUrl = (configuredStrapiUrl || (import.meta.env.DEV ? 'http://localhost:1337' : '')).replace(/\/+$/, '')
 
 export async function fetchCars(signal) {
+  if (!strapiUrl) {
+    throw new Error('VITE_STRAPI_URL is not configured for this deployment. Set it to the public Strapi origin and rebuild the frontend.')
+  }
+
   const query = new URLSearchParams({
     'populate[image]': 'true',
     'sort[0]': 'sortOrder:asc',
