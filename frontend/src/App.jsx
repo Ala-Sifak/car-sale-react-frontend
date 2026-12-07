@@ -1,26 +1,26 @@
 import { useEffect, useState } from 'react'
-import CarCard from './CarCard.jsx'
-import { fetchCars } from './api/cars.js'
+import BikeCard from './BikeCard.jsx'
+import { fetchBikes } from './api/bikes.js'
 
 function App() {
-  const [cars, setCars] = useState([])
+  const [bikes, setBikes] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const [selectedCar, setSelectedCar] = useState(null)
+  const [selectedBike, setSelectedBike] = useState(null)
 
   useEffect(() => {
     let active = true
     let requestInFlight = false
     const controller = new AbortController()
 
-    const refreshCars = async () => {
+    const refreshBikes = async () => {
       if (requestInFlight) return
       requestInFlight = true
 
       try {
-        const latestCars = await fetchCars(controller.signal)
+        const latestBikes = await fetchBikes(controller.signal)
         if (active) {
-          setCars(latestCars)
+          setBikes(latestBikes)
           setError('')
         }
       } catch (fetchError) {
@@ -34,11 +34,11 @@ function App() {
     }
 
     const refreshWhenVisible = () => {
-      if (document.visibilityState === 'visible') refreshCars()
+      if (document.visibilityState === 'visible') refreshBikes()
     }
 
-    refreshCars()
-    const intervalId = window.setInterval(refreshCars, 30000)
+    refreshBikes()
+    const intervalId = window.setInterval(refreshBikes, 30000)
     document.addEventListener('visibilitychange', refreshWhenVisible)
 
     return () => {
@@ -91,20 +91,20 @@ function App() {
         </div>
 
         <div className="car-grid" aria-live="polite">
-          {cars.map((car, index) => (
-            <CarCard
-              key={car.documentId}
-              car={car}
+          {bikes.map((bike, index) => (
+            <BikeCard
+              key={bike.documentId}
+              bike={bike}
               index={index}
-              onSelect={setSelectedCar}
+              onSelect={setSelectedBike}
             />
           ))}
-          {loading && cars.length === 0 && (
+          {loading && bikes.length === 0 && (
             <p className="collection-message">Loading the collection...</p>
           )}
-          {!loading && cars.length === 0 && !error && (
+          {!loading && bikes.length === 0 && !error && (
             <p className="collection-message">
-              No published cars yet. Add and publish three cars in Strapi.
+              No published bikes yet. Add and publish three bikes in Strapi.
             </p>
           )}
           {error && (
@@ -124,8 +124,8 @@ function App() {
         <span>© 2024 APEX ATELIER</span>
       </footer>
 
-      {selectedCar && (
-        <div className="dialog-backdrop" onClick={() => setSelectedCar(null)}>
+      {selectedBike && (
+        <div className="dialog-backdrop" onClick={() => setSelectedBike(null)}>
           <section
             className="car-dialog"
             role="dialog"
@@ -135,24 +135,24 @@ function App() {
           >
             <button
               className="dialog-close"
-              onClick={() => setSelectedCar(null)}
+              onClick={() => setSelectedBike(null)}
               aria-label="Close vehicle details"
             >
               ×
             </button>
             <p className="eyebrow">
-              A CLOSER LOOK{selectedCar.year ? ` / ${selectedCar.year}` : ''}
+              A CLOSER LOOK{selectedBike.year ? ` / ${selectedBike.year}` : ''}
             </p>
-            <h2 id="dialog-title">{selectedCar.name}</h2>
-            {selectedCar.description && (
-              <p className="dialog-spec">{selectedCar.description}</p>
+            <h2 id="dialog-title">{selectedBike.name}</h2>
+            {selectedBike.description && (
+              <p className="dialog-spec">{selectedBike.description}</p>
             )}
             <p className="dialog-price">
               {new Intl.NumberFormat('en-US', {
                 style: 'currency',
                 currency: 'USD',
                 maximumFractionDigits: 0,
-              }).format(selectedCar.price)}
+              }).format(selectedBike.price)}
             </p>
           </section>
         </div>

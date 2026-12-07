@@ -5,7 +5,7 @@ module.exports = ({ env }) => [
   {
     name: 'strapi::cors',
     config: {
-      origin: env.array('FRONTEND_URLS', ['http://localhost:5173']),
+      origin: env.array('FRONTEND_URLS', ['*']),
     },
   },
   'strapi::poweredBy',
